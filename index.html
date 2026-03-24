@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap — Aprendizagem Instrucional Estruturada · Raffael Lima</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;600;700;800&family=DM+Mono:ital,wght@0,400;0,500;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ─── ROOT ─── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f4f0;
+  --bg2:#eeecea;
+  --bg3:#e8e6e1;
+  --panel:#ffffff;
+  --panel2:#faf9f6;
+  --border:#dedad4;
+  --border2:#c8c3bb;
+  --text:#1c1a17;
+  --text2:#3d3a34;
+  --muted:#7a7568;
+  --muted2:#a09990;
+  /* semana accents */
+  --s1:#1a8f6a;   /* teal escuro */
+  --s1l:#e6f6f0;
+  --s1m:#b3e8d8;
+  --s2:#2563c4;   /* azul royal */
+  --s2l:#e8f0fc;
+  --s2m:#b3ccf5;
+  --s3:#c47a1a;   /* âmbar */
+  --s3l:#fdf3e3;
+  --s3m:#f5d89a;
+  --s4:#b83055;   /* rosé */
+  --s4l:#fce8ef;
+  --s4m:#f0aac0;
+  /* especiais */
+  --gold:#b8860b;
+  --goldl:#fef9e7;
+  --risk:#c0392b;
+  --riskl:#fdecea;
+  --meta:#6b46c1;
+  --metal:#f0ebfa;
+  --germane:#0e7490;
+  --germanel:#e0f4f8;
+  --implicit:#7c3aed;
+  --explicit:#1d6a4a;
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 2px 12px rgba(0,0,0,.07);
+  --shadow-md:0 4px 24px rgba(0,0,0,.1);
+}
+
+html{scroll-behavior:smooth}
+body{
+  font-family:'Bricolage Grotesque',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  line-height:1.5;
+}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  position:sticky;top:0;z-index:200;
+  background:rgba(245,244,240,0.94);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:10px 28px;
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.topbar-brand{display:flex;flex-direction:column;gap:1px}
+.topbar-title{font-size:0.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+.topbar-sub{font-size:0.65rem;color:var(--muted);letter-spacing:.04em}
+.topbar-actions{margin-left:auto;display:flex;gap:7px;align-items:center}
+.btn{
+  background:none;border:1.5px solid var(--border2);color:var(--muted);
+  font-family:'Bricolage Grotesque',sans-serif;font-size:0.68rem;font-weight:700;
+  padding:5px 13px;border-radius:6px;cursor:pointer;transition:all .18s;
+  text-transform:uppercase;letter-spacing:.06em;
+}
+.btn:hover{border-color:var(--s1);color:var(--s1)}
+.btn-save{background:var(--s1);border-color:var(--s1);color:#fff}
+.btn-save:hover{background:#157a59;color:#fff}
+
+/* ─── WRAPPER ─── */
+.wrapper{max-width:1520px;margin:0 auto;padding:28px 22px 80px}
+
+/* ─── HERO ─── */
+.hero{
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;
+  padding:36px 0 28px;border-bottom:2px solid var(--border);margin-bottom:32px;
+}
+.hero-left{}
+.hero-pill{
+  display:inline-block;
+  background:var(--s1l);border:1px solid var(--s1m);
+  color:var(--s1);font-size:0.62rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:12px;
+}
+.hero h1{
+  font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:800;line-height:1.1;
+  color:var(--text);margin-bottom:10px;
+}
+.hero h1 em{font-style:normal;color:var(--s1)}
+.hero-desc{font-size:0.84rem;color:var(--muted);max-width:580px;line-height:1.65;margin-bottom:16px}
+.hero-school{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:8px;padding:6px 14px;font-size:0.74rem;color:var(--muted);
+}
+.hero-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+  padding-top:4px;
+}
+.author-badge{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:10px;padding:12px 16px;text-align:right;
+}
+.author-badge .ab-label{font-size:0.55rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2);margin-bottom:3px}
+.author-badge .ab-name{font-size:0.82rem;font-weight:700;color:var(--text2);font-family:'Lora',serif;font-style:italic}
+.author-badge .ab-role{font-size:0.62rem;color:var(--muted);margin-top:2px}
+.version-badge{
+  font-size:0.6rem;color:var(--muted2);letter-spacing:.06em;
+  background:var(--bg3);border:1px solid var(--border);
+  padding:3px 9px;border-radius:5px;font-family:'DM Mono',monospace;
+}
+
+/* ─── MACRO FLOW ─── */
+.macroflow{
+  display:flex;align-items:center;justify-content:center;gap:0;
+  margin-bottom:28px;flex-wrap:nowrap;overflow-x:auto;padding:4px 0 8px;
+}
+.macro-node{
+  flex-shrink:0;background:var(--panel);
+  border-radius:10px;padding:11px 18px;text-align:center;border:1.5px solid var(--border);
+  box-shadow:var(--shadow);
+}
+.macro-node .mn-label{font-size:0.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:3px}
+.macro-node .mn-title{font-size:0.78rem;font-weight:800;line-height:1.2}
+.macro-node .mn-role{font-size:0.58rem;letter-spacing:.07em;text-transform:uppercase;margin-top:4px;font-style:italic;color:var(--muted)}
+.macro-arrow{display:flex;align-items:center;padding:0 2px;flex-shrink:0}
+.macro-arrow svg{width:30px;height:14px}
+.s1.macro-node{border-color:var(--s1m);background:var(--s1l)}
+.s1.macro-node .mn-title{color:var(--s1)}
+.s2.macro-node{border-color:var(--s2m);background:var(--s2l)}
+.s2.macro-node .mn-title{color:var(--s2)}
+.s3.macro-node{border-color:var(--s3m);background:var(--s3l)}
+.s3.macro-node .mn-title{color:var(--s3)}
+.s4.macro-node{border-color:var(--s4m);background:var(--s4l)}
+.s4.macro-node .mn-title{color:var(--s4)}
+
+/* ─── SIMPLE BAR ─── */
+.simple-bar{
+  display:flex;align-items:stretch;gap:0;
+  border-radius:var(--radius);overflow:hidden;
+  border:1.5px solid var(--border);margin-bottom:32px;
+  box-shadow:var(--shadow);
+}
+.simple-item{flex:1;padding:14px 16px;text-align:center;position:relative;background:var(--panel)}
+.simple-item+.simple-item{border-left:1px solid var(--border)}
+.simple-item+.simple-item::before{
+  content:'→';position:absolute;left:-12px;top:50%;transform:translateY(-50%);
+  font-size:0.9rem;color:var(--muted2);z-index:1;pointer-events:none;
+}
+.si-week{font-size:0.58rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.si-actions{font-size:0.7rem;color:var(--muted);line-height:1.5}
+.si-actions strong{font-weight:700;display:block;margin-bottom:2px;color:var(--text2)}
+.simple-item:nth-child(1) .si-week{color:var(--s1)}
+.simple-item:nth-child(2) .si-week{color:var(--s2)}
+.simple-item:nth-child(3) .si-week{color:var(--s3)}
+.simple-item:nth-child(4) .si-week{color:var(--s4)}
+
+/* ─── WEEKS GRID ─── */
+.weeks-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:18px;margin-bottom:28px;align-items:start;
+}
+
+/* ─── WEEK CARD ─── */
+.week-card{
+  border-radius:var(--radius);border:1.5px solid var(--border);
+  background:var(--panel);overflow:hidden;
+  box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s;
+}
+.week-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px)}
+
+.week-header{padding:18px 18px 14px;border-bottom:1px solid var(--border);position:relative}
+.week-header::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;border-radius:var(--radius) var(--radius) 0 0}
+.wc-s1 .week-header::before{background:linear-gradient(90deg,var(--s1),#4fc8a0)}
+.wc-s2 .week-header::before{background:linear-gradient(90deg,var(--s2),#60a5fa)}
+.wc-s3 .week-header::before{background:linear-gradient(90deg,var(--s3),#fbbf24)}
+.wc-s4 .week-header::before{background:linear-gradient(90deg,var(--s4),#f472b6)}
+
+.week-badge{
+  display:inline-block;font-size:0.58rem;font-weight:800;letter-spacing:.12em;
+  text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-bottom:8px;
+}
+.wc-s1 .week-badge{background:var(--s1l);color:var(--s1);border:1px solid var(--s1m)}
+.wc-s2 .week-badge{background:var(--s2l);color:var(--s2);border:1px solid var(--s2m)}
+.wc-s3 .week-badge{background:var(--s3l);color:var(--s3);border:1px solid var(--s3m)}
+.wc-s4 .week-badge{background:var(--s4l);color:var(--s4);border:1px solid var(--s4m)}
+
+.week-title{font-size:0.95rem;font-weight:800;color:var(--text);margin-bottom:3px}
+.week-obj{font-size:0.7rem;color:var(--muted);line-height:1.4;font-style:italic}
+
+.week-date-row{
+  display:flex;align-items:center;gap:5px;flex-wrap:wrap;
+  margin-top:10px;font-size:0.66rem;color:var(--muted);
+}
+.date-label{font-size:0.58rem;text-transform:uppercase;letter-spacing:.07em;white-space:nowrap}
+.date-field{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:5px;padding:3px 8px;
+  color:var(--text2);font-family:'DM Mono',monospace;font-size:0.68rem;
+  min-width:75px;outline:none;transition:border-color .15s;
+}
+.wc-s1 .date-field:focus{border-color:var(--s1)}
+.wc-s2 .date-field:focus{border-color:var(--s2)}
+.wc-s3 .date-field:focus{border-color:var(--s3)}
+.wc-s4 .date-field:focus{border-color:var(--s4)}
+
+/* ─── STEPS ─── */
+.week-steps{padding:12px 14px;display:flex;flex-direction:column;gap:9px}
+
+.step{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:11px 12px;position:relative;
+  transition:border-color .18s,transform .15s;
+}
+.step:hover{border-color:var(--border2);transform:translateX(2px)}
+
+.step-num{
+  position:absolute;top:9px;right:9px;
+  width:18px;height:18px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.58rem;font-weight:700;font-family:'DM Mono',monospace;
+}
+.wc-s1 .step-num{background:var(--s1l);color:var(--s1);border:1px solid var(--s1m)}
+.wc-s2 .step-num{background:var(--s2l);color:var(--s2);border:1px solid var(--s2m)}
+.wc-s3 .step-num{background:var(--s3l);color:var(--s3);border:1px solid var(--s3m)}
+.wc-s4 .step-num{background:var(--s4l);color:var(--s4);border:1px solid var(--s4m)}
+
+.step-label{font-size:0.58rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:3px}
+.wc-s1 .step-label{color:var(--s1)}
+.wc-s2 .step-label{color:var(--s2)}
+.wc-s3 .step-label{color:var(--s3)}
+.wc-s4 .step-label{color:var(--s4)}
+
+.step-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:6px;padding-right:22px;line-height:1.3}
+
+/* LOAD BADGES */
+.load-badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.load-badge{
+  font-size:0.58rem;font-weight:700;padding:2px 7px;border-radius:4px;
+  font-family:'DM Mono',monospace;letter-spacing:.04em;border:1px solid;
+}
+.lb-intrinsic{background:#fff8e1;color:#7a5000;border-color:#f5d89a} /* intrínseca */
+.lb-extraneous{background:#fce8e8;color:#8b1a1a;border-color:#f0b0b0} /* extrínseca – minimizar */
+.lb-germane{background:var(--germanel);color:var(--germane);border-color:#a5d8e6} /* germana – maximizar */
+.lb-explicit{background:#e6f5ee;color:var(--explicit);border-color:#a0d4b8} /* memória explícita */
+.lb-implicit{background:#f0ebfa;color:var(--implicit);border-color:#c4b0f0} /* memória implícita */
+
+.step-methods{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.method-tag{
+  font-size:0.62rem;font-weight:600;
+  background:var(--bg3);border:1px solid var(--border);
+  border-radius:4px;padding:2px 7px;color:var(--muted);
+  font-family:'DM Mono',monospace;cursor:pointer;transition:all .15s;
+}
+.method-tag:hover,.method-tag.custom{border-color:var(--border2);color:var(--text2)}
+.method-tag.add-tag{border-style:dashed;opacity:.6}
+.method-tag.add-tag:hover{opacity:1;color:var(--s1);border-color:var(--s1)}
+
+.step-note{
+  font-size:0.7rem;color:var(--muted);line-height:1.5;
+  outline:none;border:none;background:transparent;
+  width:100%;resize:none;font-family:'Bricolage Grotesque',sans-serif;
+  min-height:18px;
+}
+.step-note:focus{color:var(--text2)}
+.step-note::placeholder{opacity:.5;font-style:italic}
+
+/* Ref tags */
+.step-refs{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.ref-tag{
+  font-size:0.58rem;padding:1px 6px;border-radius:3px;
+  font-family:'DM Mono',monospace;font-style:italic;color:var(--muted2);
+  background:var(--bg3);border:1px solid var(--border);
+}
+
+/* memory act chips */
+.step-activates{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.act-chip{font-size:0.58rem;font-weight:600;padding:2px 7px;border-radius:3px;font-family:'DM Mono',monospace}
+.act-mt{background:#e6f5ee;color:var(--s1);border:1px solid var(--s1m)}
+.act-sem{background:var(--s2l);color:var(--s2);border:1px solid var(--s2m)}
+.act-ep{background:var(--metal);color:var(--meta);border:1px solid #c4b0f0}
+.act-imp{background:var(--s3l);color:var(--s3);border:1px solid var(--s3m)}
+.act-meta{background:var(--s4l);color:var(--s4);border:1px solid var(--s4m)}
+
+/* alert inline */
+.step-alert{
+  font-size:0.65rem;color:var(--s3);margin-top:5px;
+  display:flex;align-items:flex-start;gap:4px;line-height:1.4;
+}
+.step-danger{font-size:0.65rem;color:var(--risk);margin-top:5px;display:flex;align-items:flex-start;gap:4px;line-height:1.4}
+
+/* ─── RISK BOX ─── */
+.risk-box{
+  margin:8px 14px 10px;
+  background:var(--riskl);border:1px solid rgba(192,57,43,.2);
+  border-radius:var(--radius-sm);padding:9px 11px;
+}
+.risk-label{font-size:0.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--risk);margin-bottom:3px;display:flex;align-items:center;gap:4px}
+.risk-text{font-size:0.7rem;color:var(--risk);line-height:1.4;outline:none;border:none;background:transparent;width:100%;resize:none;font-family:'Bricolage Grotesque',sans-serif}
+.risk-text:focus{color:#8b1a1a}
+
+/* ─── CHECKPOINT ─── */
+.checkpoint-row{
+  display:flex;align-items:flex-start;gap:10px;
+  margin:0 14px 14px;
+  background:var(--goldl);border:1px solid rgba(184,134,11,.25);
+  border-radius:var(--radius-sm);padding:9px 11px;
+}
+.checkpoint-icon{font-size:0.9rem;margin-top:1px;flex-shrink:0}
+.checkpoint-q{
+  font-size:0.7rem;font-weight:600;color:var(--gold);line-height:1.4;flex:1;
+  outline:none;border:none;background:transparent;
+  font-family:'Bricolage Grotesque',sans-serif;resize:none;
+}
+
+/* ─── SECTION ─── */
+.section-block{
+  background:var(--panel);border:1.5px solid var(--border);
+  border-radius:var(--radius);padding:22px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.section-title{
+  font-size:0.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:18px;display:flex;align-items:center;gap:10px;
+}
+.section-title::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ─── TRANSVERSAL ─── */
+.transversal{
+  background:linear-gradient(135deg,var(--metal) 0%,var(--s1l) 100%);
+  border:1.5px solid rgba(107,70,193,.15);
+  border-radius:var(--radius);padding:22px;margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.transversal-title{
+  font-size:0.65rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--meta);margin-bottom:16px;display:flex;align-items:center;gap:10px;
+}
+.transversal-title::before,.transversal-title::after{content:'';flex:1;height:1px;background:rgba(107,70,193,.2)}
+.transversal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px}
+.trans-block{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:13px 15px;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+}
+.trans-block h4{font-size:0.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.tb-meta h4{color:var(--meta)}
+.tb-vieses h4{color:var(--s3)}
+.tb-emocao h4{color:var(--s4)}
+.tb-atencao h4{color:var(--s1)}
+.tb-dahaene h4{color:var(--s2)}
+.tb-willingham h4{color:var(--germane)}
+.trans-items{list-style:none;padding:0;display:flex;flex-direction:column;gap:4px}
+.trans-items li{font-size:0.72rem;color:var(--muted);padding-left:12px;position:relative;line-height:1.4}
+.trans-items li::before{content:'·';position:absolute;left:0;font-weight:700}
+.trans-item-ed{
+  font-size:0.72rem;color:var(--muted);outline:none;border:none;background:transparent;
+  font-family:'Bricolage Grotesque',sans-serif;width:100%;resize:none;line-height:1.4;
+}
+.trans-item-ed:focus{color:var(--text2)}
+
+/* ─── COGNITIVE LOAD PANEL ─── */
+.load-panel{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px;
+}
+.load-card{
+  background:var(--panel);border-radius:var(--radius);padding:18px;
+  border:1.5px solid var(--border);box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.load-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.lc-int::before{background:linear-gradient(90deg,#f59e0b,#fcd34d)}
+.lc-ext::before{background:linear-gradient(90deg,var(--risk),#f87171)}
+.lc-ger::before{background:linear-gradient(90deg,var(--germane),#38bdf8)}
+.load-card h3{font-size:0.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:5px}
+.lc-int h3{color:#b45309}
+.lc-ext h3{color:var(--risk)}
+.lc-ger h3{color:var(--germane)}
+.load-card .lc-type{font-size:0.58rem;font-family:'DM Mono',monospace;color:var(--muted2);margin-bottom:10px;letter-spacing:.06em}
+.load-card p{font-size:0.72rem;color:var(--muted);line-height:1.5;margin-bottom:10px}
+.load-card .lc-action{font-size:0.68rem;font-weight:700;padding:4px 10px;border-radius:5px;display:inline-block}
+.lc-int .lc-action{background:#fff8e1;color:#7a5000;border:1px solid #f5d89a}
+.lc-ext .lc-action{background:var(--riskl);color:var(--risk);border:1px solid rgba(192,57,43,.25)}
+.lc-ger .lc-action{background:var(--germanel);color:var(--germane);border:1px solid #a5d8e6}
+.load-card ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.load-card ul li{font-size:0.7rem;color:var(--muted);padding-left:12px;position:relative;line-height:1.4}
+.load-card ul li::before{content:'→';position:absolute;left:0;font-weight:700;font-size:0.6rem}
+.lc-int ul li::before{color:#b45309}
+.lc-ext ul li::before{color:var(--risk)}
+.lc-ger ul li::before{color:var(--germane)}
+
+/* ─── GERMANE HIGHLIGHT ─── */
+.germane-box{
+  display:flex;align-items:flex-start;gap:10px;
+  background:var(--germanel);border:1.5px solid rgba(14,116,144,.25);
+  border-radius:var(--radius-sm);padding:12px 14px;margin-top:8px;
+}
+.germane-icon{font-size:1rem;flex-shrink:0;margin-top:1px}
+.germane-text{font-size:0.7rem;color:var(--germane);line-height:1.5;font-weight:600}
+.germane-refs{font-size:0.62rem;color:var(--muted);margin-top:3px;font-style:italic}
+
+/* ─── MEMORY MAP ─── */
+.memory-flow{
+  display:flex;align-items:center;justify-content:center;
+  gap:0;flex-wrap:wrap;
+}
+.mem-node{
+  background:var(--panel2);border:1.5px solid var(--border);
+  border-radius:10px;padding:11px 15px;text-align:center;min-width:95px;
+  box-shadow:var(--shadow);
+}
+.mem-node .mn-icon{font-size:1.1rem;margin-bottom:3px}
+.mem-node .mn-type{font-size:0.55rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-bottom:2px}
+.mem-node .mn-name{font-size:0.72rem;font-weight:700}
+.mn-s1 .mn-name{color:var(--s1)}
+.mn-s2 .mn-name{color:var(--s2)}
+.mn-meta-c .mn-name{color:var(--meta)}
+.mn-s3 .mn-name{color:var(--s3)}
+.mn-tf .mn-name{color:var(--germane)}
+.mem-arrow{display:flex;align-items:center;padding:0 4px;color:var(--muted2);font-size:0.85rem}
+
+/* ─── ERRORS ─── */
+.errors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:11px}
+.error-card{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:var(--radius-sm);padding:13px;
+  border-left:3px solid var(--risk);
+}
+.error-num{font-size:1.4rem;font-weight:800;color:rgba(192,57,43,.15);font-family:'DM Mono',monospace;margin-bottom:3px}
+.error-text{font-size:0.72rem;color:var(--text2);line-height:1.4;outline:none;border:none;background:transparent;width:100%;resize:none;font-family:'Bricolage Grotesque',sans-serif}
+
+/* ─── INSIGHT BOX ─── */
+.insight-box{
+  background:linear-gradient(135deg,var(--s1l),var(--s2l));
+  border:1.5px solid var(--s1m);border-radius:var(--radius);
+  padding:28px 32px;text-align:center;margin-bottom:28px;
+  box-shadow:var(--shadow);
+}
+.insight-box .insight-icon{font-size:1.8rem;margin-bottom:12px}
+.insight-box p{font-size:0.92rem;font-weight:600;color:var(--text);line-height:1.65;max-width:700px;margin:0 auto;font-family:'Lora',serif}
+.highlight{color:var(--s1);font-style:italic}
+.highlight2{color:var(--s3)}
+
+/* ─── REFS FOOTER ─── */
+.refs-grid{display:flex;flex-wrap:wrap;gap:8px}
+.ref-card{
+  background:var(--panel2);border:1px solid var(--border);
+  border-radius:8px;padding:9px 13px;font-size:0.7rem;min-width:160px;
+}
+.ref-card .rc-author{font-weight:700;color:var(--text2);margin-bottom:1px}
+.ref-card .rc-concept{color:var(--muted);font-size:0.65rem}
+
+/* ─── EDIT HINT ─── */
+.edit-hint{
+  position:fixed;bottom:18px;right:18px;z-index:300;
+  background:var(--s1);color:#fff;
+  font-size:0.65rem;font-weight:700;letter-spacing:.06em;
+  padding:7px 13px;border-radius:8px;
+  transition:opacity .3s;pointer-events:none;opacity:0;
+  box-shadow:0 4px 16px rgba(26,143,106,.3);
+}
+.edit-hint.show{opacity:1}
+
+/* ─── EDITABLE ─── */
+.ed{
+  outline:none;border:none;background:transparent;
+  font-family:inherit;font-size:inherit;color:inherit;
+  display:inline;cursor:text;
+  border-bottom:1px dashed transparent;transition:border-color .15s;
+}
+.ed:focus,.ed:hover{border-bottom-color:rgba(0,0,0,.2)}
+.ed[data-ph]:empty::before{content:attr(data-ph);opacity:.35;pointer-events:none;font-style:italic}
+
+/* ─── CONNECTORS ─── */
+.conn-strip{
+  display:flex;justify-content:space-between;padding:0 10px;
+  position:relative;margin-bottom:4px;max-width:1480px;
+}
+.conn-strip::before{
+  content:'';position:absolute;top:50%;left:10px;right:10px;height:2px;
+  background:linear-gradient(to right,var(--s1),var(--s2),var(--s3),var(--s4));
+  opacity:.2;transform:translateY(-50%);
+}
+.conn-dot{width:10px;height:10px;border-radius:50%;border:2px solid;background:var(--panel);position:relative;z-index:1}
+.cd1{border-color:var(--s1)}.cd2{border-color:var(--s2)}.cd3{border-color:var(--s3)}.cd4{border-color:var(--s4)}
+
+/* ─── PRINT ─── */
+@media print{
+  .topbar,.edit-hint{display:none!important}
+  body{background:#fff}
+  .week-card{break-inside:avoid}
+  .load-panel{break-inside:avoid}
+}
+@media(max-width:1200px){.weeks-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){
+  .weeks-grid{grid-template-columns:1fr}
+  .load-panel{grid-template-columns:1fr}
+  .simple-bar{flex-direction:column}
+  .simple-item+.simple-item::before{content:'↓';left:50%;top:-10px;transform:translateX(-50%)}
+  .hero{grid-template-columns:1fr}
+  .hero-right{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topbar">
+  <div class="topbar-brand">
+    <div class="topbar-title">Roadmap — Aprendizagem Instrucional Estruturada</div>
+    <div class="topbar-sub">Modelo operacional · 4 semanas · Clique em qualquer campo para editar</div>
+  </div>
+  <div class="topbar-actions">
+    <button class="btn" onclick="window.print()">🖨️ Imprimir</button>
+    <button class="btn btn-save" onclick="saveAll(this)">💾 Salvar</button>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-pill">Modelo Cognitivo · Base em Evidências</div>
+    <h1>Aprendizagem<br><em>Instrucional Estruturada</em></h1>
+    <p class="hero-desc">
+      Um roadmap que vai além da aula bem estruturada — integra temporalidade de memória,
+      recuperação espaçada, carga cognitiva e verificação real de aprendizagem.
+      Campos em destaque são editáveis.
+    </p>
+    <div class="hero-school">
+      <span style="font-size:0.6rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted2)">Escola / Turma:</span>
+      <span class="ed" contenteditable="true" data-eid="hero_escola" data-ph="EE Prof. Luiz Simioni Sobrinho · Componente / Turma"></span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="author-badge">
+      <div class="ab-label">Modelo projetado por</div>
+      <div class="ab-name">Raffael Lima</div>
+      <div class="ab-role">Diretor Escolar · PEI 2026</div>
+    </div>
+    <div class="version-badge">v2.0 · 2026</div>
+  </div>
+</div>
+
+<!-- MACRO FLOW -->
+<div class="macroflow">
+  <div class="macro-node s1">
+    <div class="mn-label">Semana 1</div>
+    <div class="mn-title">ATENÇÃO<br>+ CODIFICAÇÃO</div>
+    <div class="mn-role">EU — Instrução Explícita</div>
+  </div>
+  <div class="macro-arrow"><svg viewBox="0 0 30 14" fill="none"><line x1="0" y1="7" x2="24" y2="7" stroke="#1a8f6a" stroke-width="1.5" opacity=".5"/><polyline points="18,3 26,7 18,11" stroke="#1a8f6a" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+  <div class="macro-node s2">
+    <div class="mn-label">Semana 2</div>
+    <div class="mn-title">ESPAÇAMENTO<br>+ CORREÇÃO</div>
+    <div class="mn-role">NÓS — Prática Guiada</div>
+  </div>
+  <div class="macro-arrow"><svg viewBox="0 0 30 14" fill="none"><line x1="0" y1="7" x2="24" y2="7" stroke="#2563c4" stroke-width="1.5" opacity=".5"/><polyline points="18,3 26,7 18,11" stroke="#2563c4" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+  <div class="macro-node s3">
+    <div class="mn-label">Semana 3</div>
+    <div class="mn-title">CONSOLIDAÇÃO<br>+ MISTURA</div>
+    <div class="mn-role">ELES — Prática Independente</div>
+  </div>
+  <div class="macro-arrow"><svg viewBox="0 0 30 14" fill="none"><line x1="0" y1="7" x2="24" y2="7" stroke="#c47a1a" stroke-width="1.5" opacity=".5"/><polyline points="18,3 26,7 18,11" stroke="#c47a1a" stroke-width="1.5" fill="none" opacity=".5"/></svg></div>
+  <div class="macro-node s4">
+    <div class="mn-label">Semana 4</div>
+    <div class="mn-title">TRANSFERÊNCIA<br>+ APLICAÇÃO</div>
+    <div class="mn-role">ELES+ — Autonomia</div>
+  </div>
+</div>
+
+<!-- CONNECTORS -->
+<div class="conn-strip">
+  <div class="conn-dot cd1"></div>
+  <div class="conn-dot cd2"></div>
+  <div class="conn-dot cd3"></div>
+  <div class="conn-dot cd4"></div>
+</div>
+
+<!-- SIMPLE BAR -->
+<div class="simple-bar">
+  <div class="simple-item">
+    <div class="si-week">Semana 1</div>
+    <div class="si-actions"><strong>Ensinar · Praticar · Recuperar</strong>instrução explícita · exemplos resolvidos · 1ª recuperação</div>
+  </div>
+  <div class="simple-item">
+    <div class="si-week">Semana 2</div>
+    <div class="si-actions"><strong>Recuperar · Corrigir · Variar</strong>quiz surpresa · feedback corretivo · novo formato</div>
+  </div>
+  <div class="simple-item">
+    <div class="si-week">Semana 3</div>
+    <div class="si-actions"><strong>Recuperar · Misturar · Automatizar</strong>recuperação difícil · interleaving · repetição variada</div>
+  </div>
+  <div class="simple-item">
+    <div class="si-week">Semana 4</div>
+    <div class="si-actions"><strong>Aplicar · Transferir · Explicar</strong>problema novo · projeto com base · aluno ensina</div>
+  </div>
+</div>
+
+<!-- ══════════════ CARGA COGNITIVA ════════════════ -->
+<div class="section-block">
+  <div class="section-title">Gestão da Carga Cognitiva — Sweller (1988) · CLT</div>
+
+  <div class="load-panel">
+    <!-- Intrínseca -->
+    <div class="load-card lc-int">
+      <h3>Carga Intrínseca</h3>
+      <div class="lc-type">ELEMENT INTERACTIVITY · inerente ao conteúdo</div>
+      <p>Complexidade do próprio material — o número de elementos que precisam ser processados simultaneamente. Não pode ser eliminada, mas pode ser gerenciada pela sequência.</p>
+      <span class="lc-action">Gerencie: sequencie do simples ao complexo</span>
+      <ul>
+        <li>Fragmentar conceitos com muita interatividade de elementos</li>
+        <li>Ensinar pré-requisitos antes do conceito principal</li>
+        <li>Usar exemplos resolvidos antes de problemas completos</li>
+      </ul>
+    </div>
+    <!-- Extrínseca -->
+    <div class="load-card lc-ext">
+      <h3>Carga Extrínseca</h3>
+      <div class="lc-type">EXTRANEOUS LOAD · eliminar ao máximo</div>
+      <p>Carga gerada por <strong>má instrução</strong> — diagramas confusos, linguagem desnecessária, split attention effect. Rouba espaço da memória de trabalho sem gerar aprendizagem.</p>
+      <span class="lc-action">Elimine: é desperdício cognitivo</span>
+      <ul>
+        <li>Evitar texto redundante junto a imagens autoexplicativas</li>
+        <li>Eliminar decorações desnecessárias nos materiais</li>
+        <li>Integrar imagem e texto no mesmo espaço visual</li>
+        <li>Reduzir distrações no ambiente físico e digital</li>
+      </ul>
+    </div>
+    <!-- Germana -->
+    <div class="load-card lc-ger">
+      <h3>Carga Germana</h3>
+      <div class="lc-type">GERMANE LOAD · maximizar estrategicamente</div>
+      <p>Carga <strong>produtiva</strong> — o esforço cognitivo investido em construir e automatizar esquemas. É a única carga que produz aprendizagem real na MLP.</p>
+      <span class="lc-action">Maximize: é aqui que a aprendizagem acontece</span>
+      <ul>
+        <li>Variação de exemplos (variable practice — Paas &amp; Van Merriënboer)</li>
+        <li>Recuperação ativa sem apoio (testing effect — Roediger)</li>
+        <li>Interleaving — mistura de problemas (Bjork)</li>
+        <li>Autoexplicação — aluno verbaliza o raciocínio</li>
+        <li>Analogias e comparação de casos (Gentner)</li>
+      </ul>
+      <div class="germane-box">
+        <div class="germane-icon">⚡</div>
+        <div>
+          <div class="germane-text">Use nos momentos S3–S4: só há carga germana quando intrínseca está controlada e extrínseca está eliminada. Ordem importa.</div>
+          <div class="germane-refs">Sweller, 1988 · Paas &amp; Van Merriënboer, 1994 · revisão: Kalyuga, 2011</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 4 WEEK CARDS ════════════════ -->
+<div class="weeks-grid">
+
+  <!-- SEMANA 1 -->
+  <div class="week-card wc-s1">
+    <div class="week-header">
+      <div class="week-badge">Semana 1</div>
+      <div class="week-title">ENTRADA E CODIFICAÇÃO</div>
+      <div class="week-obj">Criar primeira representação mental organizada · controlar carga intrínseca e eliminar extrínseca</div>
+      <div class="week-date-row">
+        <span class="date-label">Período:</span>
+        <input class="date-field" type="text" data-eid="s1_date" placeholder="ex: 03–07/02"/>
+        <span class="date-label" style="margin-left:4px">Turma:</span>
+        <input class="date-field" type="text" data-eid="s1_turma" placeholder="8ºA · Mat." style="width:80px"/>
+      </div>
+    </div>
+    <div class="week-steps">
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-label">Etapa 1 · Ativação</div>
+        <div class="step-title">ATIVAÇÃO DO CONHECIMENTO PRÉVIO</div>
+        <div class="load-badges">
+          <span class="load-badge lb-intrinsic">↓ intrínseca</span>
+          <span class="load-badge lb-extraneous">↓ extrínseca</span>
+        </div>
+        <div class="step-methods" id="s1e1-methods">
+          <span class="method-tag">Perguntas diagnósticas</span>
+          <span class="method-tag">Sem consulta</span>
+          <span class="method-tag">Brain dump</span>
+          <span class="method-tag add-tag" onclick="addMethod('s1e1-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s1e1_note" placeholder="Anotações, adaptações, contexto da turma…" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-mt">MLP → MT</span>
+          <span class="act-chip act-sem">Atenção</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Ausubel — aprendizagem significativa</span>
+          <span class="ref-tag">Dahaene — reciclagem neuronal</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-label">Etapa 2 · EU — Instrução Explícita</div>
+        <div class="step-title">MODELAGEM + INSTRUÇÃO EXPLÍCITA</div>
+        <div class="load-badges">
+          <span class="load-badge lb-intrinsic">↓ intrínseca</span>
+          <span class="load-badge lb-extraneous">↓↓ extrínseca</span>
+          <span class="load-badge lb-germane">↑ germana init.</span>
+        </div>
+        <div class="step-methods" id="s1e2-methods">
+          <span class="method-tag">Professor modela</span>
+          <span class="method-tag">Exemplos resolvidos</span>
+          <span class="method-tag">Think aloud</span>
+          <span class="method-tag">Worked examples</span>
+          <span class="method-tag add-tag" onclick="addMethod('s1e2-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s1e2_note" placeholder="Tópico específico, pré-requisitos verificados…" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-mt">Memória de Trabalho organizada</span>
+          <span class="act-chip act-sem">Padrões iniciais</span>
+        </div>
+        <div class="step-alert">⚠ Não sobrecarregue a MT (Sweller) — máx. 3–4 elementos novos por bloco</div>
+        <div class="step-refs">
+          <span class="ref-tag">Sweller — CLT</span>
+          <span class="ref-tag">Rosenshine — princípios de instrução</span>
+          <span class="ref-tag">Willingham — por que não gostam da escola?</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-label">Etapa 3 · NÓS — Prática Guiada</div>
+        <div class="step-title">PRÁTICA GUIADA + CORREÇÃO EM TEMPO REAL</div>
+        <div class="load-badges">
+          <span class="load-badge lb-intrinsic">= intrínseca</span>
+          <span class="load-badge lb-germane">↑↑ germana</span>
+        </div>
+        <div class="step-methods" id="s1e3-methods">
+          <span class="method-tag">Perguntas guiadas</span>
+          <span class="method-tag">Analogias</span>
+          <span class="method-tag">Correção imediata</span>
+          <span class="method-tag">Completion problems</span>
+          <span class="method-tag add-tag" onclick="addMethod('s1e3-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s1e3_note" placeholder="Que perguntas guiam? Como você monitora o grupo?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Memória Semântica</span>
+          <span class="act-chip act-ep">Conhecimento Prévio</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Dehaene — leitura e aprendizagem</span>
+          <span class="ref-tag">Vygotsky — ZDP</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-label">Etapa 4 · Primeira Recuperação</div>
+        <div class="step-title">RECUPERAÇÃO IMEDIATA (fim da aula)</div>
+        <div class="load-badges">
+          <span class="load-badge lb-germane">↑↑↑ germana máxima</span>
+        </div>
+        <div class="step-methods" id="s1e4-methods">
+          <span class="method-tag">Sem material</span>
+          <span class="method-tag">3 perguntas-chave</span>
+          <span class="method-tag">Brain dump</span>
+          <span class="method-tag add-tag" onclick="addMethod('s1e4-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s1e4_note" placeholder="Qual é a pergunta de recuperação desta aula?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-mt">Início de consolidação</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Roediger — testing effect</span>
+          <span class="ref-tag">Karpicke &amp; Blunt, 2011 — Science</span>
+        </div>
+      </div>
+    </div>
+    <div class="risk-box">
+      <div class="risk-label">⚡ Risco desta semana</div>
+      <textarea class="risk-text" data-eid="s1_risk" rows="2">Ilusão de fluência (Kahneman) — aluno achou que entendeu porque a explicação foi clara. Sem recuperação, não há consolidação.</textarea>
+    </div>
+    <div class="checkpoint-row">
+      <div class="checkpoint-icon">✓</div>
+      <textarea class="checkpoint-q" data-eid="s1_check" rows="2">O aluno consegue recuperar o conceito principal sem ajuda ao final da aula?</textarea>
+    </div>
+  </div>
+
+  <!-- SEMANA 2 -->
+  <div class="week-card wc-s2">
+    <div class="week-header">
+      <div class="week-badge">Semana 2</div>
+      <div class="week-title">PRIMEIRO ESPAÇAMENTO</div>
+      <div class="week-obj">Evitar esquecimento · fortalecer traço · variação de contexto</div>
+      <div class="week-date-row">
+        <span class="date-label">Período:</span>
+        <input class="date-field" type="text" data-eid="s2_date" placeholder="ex: 10–14/02"/>
+        <span class="date-label" style="margin-left:4px">Turma:</span>
+        <input class="date-field" type="text" data-eid="s2_turma" placeholder="8ºA · Mat." style="width:80px"/>
+      </div>
+    </div>
+    <div class="week-steps">
+
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-label">Etapa 5 · Recuperação Espaçada</div>
+        <div class="step-title">RECUPERAÇÃO SURPRESA (início da aula)</div>
+        <div class="load-badges">
+          <span class="load-badge lb-germane">↑↑↑ germana — esforço desejável</span>
+        </div>
+        <div class="step-methods" id="s2e5-methods">
+          <span class="method-tag">Quiz sem aviso</span>
+          <span class="method-tag">Sem consulta</span>
+          <span class="method-tag">Flashcards</span>
+          <span class="method-tag">Cloze test</span>
+          <span class="method-tag add-tag" onclick="addMethod('s2e5-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s2e5_note" placeholder="Quantas questões? Que formato? Tempo?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Efeito Ebbinghaus</span>
+          <span class="act-chip act-mt">Esforço → Fortalecimento</span>
+        </div>
+        <div class="step-alert">ℹ Aluno vai achar que "esqueceu tudo" — isso é normal e necessário (Bjork: desirable difficulties)</div>
+        <div class="step-refs">
+          <span class="ref-tag">Ebbinghaus — curva esquecimento</span>
+          <span class="ref-tag">Bjork — desirable difficulties</span>
+          <span class="ref-tag">Cepeda et al., 2006 — spacing</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-label">Etapa 6 · Erro + Feedback</div>
+        <div class="step-title">FEEDBACK CORRETIVO IMEDIATO</div>
+        <div class="load-badges">
+          <span class="load-badge lb-germane">↑↑ germana — reconsolidação</span>
+          <span class="load-badge lb-extraneous">↓ extrínseca</span>
+        </div>
+        <div class="step-methods" id="s2e6-methods">
+          <span class="method-tag">Aluno tenta antes</span>
+          <span class="method-tag">Discussão do erro</span>
+          <span class="method-tag">Feedback elaborado</span>
+          <span class="method-tag add-tag" onclick="addMethod('s2e6-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s2e6_note" placeholder="Como você vai dar o feedback? Coletivo ou individual?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-ep">Reconsolidação</span>
+          <span class="act-chip act-sem">Correção de esquema</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Hattie &amp; Timperley — poder do feedback</span>
+          <span class="ref-tag">Metcalfe, 2017 — erro + correção</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-label">Etapa 7 · Variação</div>
+        <div class="step-title">MESMO CONCEITO — NOVO FORMATO</div>
+        <div class="load-badges">
+          <span class="load-badge lb-intrinsic">= intrínseca</span>
+          <span class="load-badge lb-germane">↑↑ germana — flexibilidade</span>
+        </div>
+        <div class="step-methods" id="s2e7-methods">
+          <span class="method-tag">Gráfico → tabela</span>
+          <span class="method-tag">Texto → problema</span>
+          <span class="method-tag">Contexto diferente</span>
+          <span class="method-tag">Analogia nova</span>
+          <span class="method-tag add-tag" onclick="addMethod('s2e7-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s2e7_note" placeholder="Qual variação de formato vai usar?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Flexibilidade cognitiva</span>
+          <span class="act-chip act-ep">Memória Episódica</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Willingham — por que memória importa</span>
+          <span class="ref-tag">Paas &amp; Van Merriënboer — variable practice</span>
+        </div>
+      </div>
+    </div>
+    <div class="risk-box">
+      <div class="risk-label">⚡ Risco desta semana</div>
+      <textarea class="risk-text" data-eid="s2_risk" rows="2">Professor retrocede e re-explica tudo porque o aluno "esqueceu". O esquecimento parcial é parte do processo — não retroceda.</textarea>
+    </div>
+    <div class="checkpoint-row">
+      <div class="checkpoint-icon">✓</div>
+      <textarea class="checkpoint-q" data-eid="s2_check" rows="2">O aluno conseguiu recuperar com esforço? Há progresso em relação à semana 1?</textarea>
+    </div>
+  </div>
+
+  <!-- SEMANA 3 -->
+  <div class="week-card wc-s3">
+    <div class="week-header">
+      <div class="week-badge">Semana 3</div>
+      <div class="week-title">CONSOLIDAÇÃO FORTE</div>
+      <div class="week-obj">Transformar em memória estável · início de automatização · carga germana máxima</div>
+      <div class="week-date-row">
+        <span class="date-label">Período:</span>
+        <input class="date-field" type="text" data-eid="s3_date" placeholder="ex: 17–21/02"/>
+        <span class="date-label" style="margin-left:4px">Turma:</span>
+        <input class="date-field" type="text" data-eid="s3_turma" placeholder="8ºA · Mat." style="width:80px"/>
+      </div>
+    </div>
+    <div class="week-steps">
+
+      <div class="step">
+        <div class="step-num">8</div>
+        <div class="step-label">Etapa 8 · Recuperação Difícil</div>
+        <div class="step-title">RECUPERAÇÃO SEM PISTAS</div>
+        <div class="load-badges">
+          <span class="load-badge lb-germane">↑↑↑ germana — construção de esquema</span>
+        </div>
+        <div class="step-methods" id="s3e8-methods">
+          <span class="method-tag">Sem pistas</span>
+          <span class="method-tag">Questão aberta</span>
+          <span class="method-tag">Produção escrita</span>
+          <span class="method-tag">Free recall</span>
+          <span class="method-tag add-tag" onclick="addMethod('s3e8-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s3e8_note" placeholder="Qual será a tarefa de recuperação mais difícil?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Memória Semântica consolidada</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Roediger &amp; Karpicke — testing effect</span>
+          <span class="ref-tag">Bjork — desirable difficulties</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">9</div>
+        <div class="step-label">Etapa 9 · Interleaving</div>
+        <div class="step-title">MISTURA DE CONTEÚDOS (Bjork)</div>
+        <div class="load-badges">
+          <span class="load-badge lb-intrinsic">↑ intrínseca — discriminação ativa</span>
+          <span class="load-badge lb-germane">↑↑↑ germana</span>
+        </div>
+        <div class="step-methods" id="s3e9-methods">
+          <span class="method-tag">Conteúdos misturados</span>
+          <span class="method-tag">Sem padrão previsível</span>
+          <span class="method-tag">Discriminação ativa</span>
+          <span class="method-tag">Mixed practice</span>
+          <span class="method-tag add-tag" onclick="addMethod('s3e9-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s3e9_note" placeholder="Quais conteúdos serão misturados nesta sessão?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Discriminação conceitual</span>
+          <span class="act-chip act-imp">Flexibilidade</span>
+        </div>
+        <div class="step-alert">⚠ Professor tende a concluir que "já foi suficiente" — não foi (Bjork)</div>
+        <div class="step-refs">
+          <span class="ref-tag">Bjork &amp; Bjork, 2011 — interleaving</span>
+          <span class="ref-tag">Taylor &amp; Rohrer, 2010 — mixed practice</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">10</div>
+        <div class="step-label">Etapa 10 · Automatização</div>
+        <div class="step-title">REPETIÇÃO COM VARIAÇÃO</div>
+        <div class="load-badges">
+          <span class="load-badge lb-implicit">→ memória implícita</span>
+          <span class="load-badge lb-germane">↑↑ germana — automação</span>
+        </div>
+        <div class="step-methods" id="s3e10-methods">
+          <span class="method-tag">Revisão espaçada</span>
+          <span class="method-tag">Prática variada</span>
+          <span class="method-tag">Volume controlado</span>
+          <span class="method-tag">Drill com variação</span>
+          <span class="method-tag add-tag" onclick="addMethod('s3e10-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s3e10_note" placeholder="Qual prática vai automatizar? Quantas repetições?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-imp">Memória Implícita — início</span>
+          <span class="act-chip act-sem">Automatização de esquema</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Anderson — ACT-R — procedural memory</span>
+          <span class="ref-tag">Willingham — automaticity frees working memory</span>
+        </div>
+      </div>
+    </div>
+    <div class="risk-box">
+      <div class="risk-label">⚡ Risco desta semana</div>
+      <textarea class="risk-text" data-eid="s3_risk" rows="2">Ilusão de competência — aluno acertou na revisão, professor declara aprendizagem. Teste sempre sem pistas antes de avançar.</textarea>
+    </div>
+    <div class="checkpoint-row">
+      <div class="checkpoint-icon">✓</div>
+      <textarea class="checkpoint-q" data-eid="s3_check" rows="2">O aluno consegue recuperar sem pistas E discriminar entre conceitos misturados corretamente?</textarea>
+    </div>
+  </div>
+
+  <!-- SEMANA 4 -->
+  <div class="week-card wc-s4">
+    <div class="week-header">
+      <div class="week-badge">Semana 4</div>
+      <div class="week-title">TRANSFERÊNCIA</div>
+      <div class="week-obj">Aplicar em contexto novo e inédito · metacognição ativa · pensamento complexo</div>
+      <div class="week-date-row">
+        <span class="date-label">Período:</span>
+        <input class="date-field" type="text" data-eid="s4_date" placeholder="ex: 24–28/02"/>
+        <span class="date-label" style="margin-left:4px">Turma:</span>
+        <input class="date-field" type="text" data-eid="s4_turma" placeholder="8ºA · Mat." style="width:80px"/>
+      </div>
+    </div>
+    <div class="week-steps">
+
+      <div class="step">
+        <div class="step-num">11</div>
+        <div class="step-label">Etapa 11 · Problema Novo</div>
+        <div class="step-title">SITUAÇÃO INÉDITA — exige adaptação</div>
+        <div class="load-badges">
+          <span class="load-badge lb-intrinsic">↑ intrínseca — transferência</span>
+          <span class="load-badge lb-germane">↑↑↑ germana — novo esquema</span>
+          <span class="load-badge lb-explicit">→ memória explícita</span>
+        </div>
+        <div class="step-methods" id="s4e11-methods">
+          <span class="method-tag">Contexto diferente</span>
+          <span class="method-tag">Sem modelo prévio</span>
+          <span class="method-tag">Problema mal definido</span>
+          <span class="method-tag add-tag" onclick="addMethod('s4e11-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s4e11_note" placeholder="Qual será o problema novo? Em que contexto?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Pensamento lógico-sistêmico</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Gentner — analogia e transferência</span>
+          <span class="ref-tag">Dehaene — global workspace</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">12</div>
+        <div class="step-label">Etapa 12 · Metodologia Ativa</div>
+        <div class="step-title">PROJETO / ATIVIDADE COMPLEXA</div>
+        <div class="load-badges">
+          <span class="load-badge lb-germane">↑↑↑ germana — integração</span>
+          <span class="load-badge lb-explicit">→ memória explícita</span>
+          <span class="load-badge lb-implicit">→ memória implícita</span>
+        </div>
+        <div class="step-methods" id="s4e12-methods">
+          <span class="method-tag">Projeto com base sólida</span>
+          <span class="method-tag">PBL fundamentado</span>
+          <span class="method-tag">Produção autoral</span>
+          <span class="method-tag add-tag" onclick="addMethod('s4e12-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s4e12_note" placeholder="Qual é o produto? Como ele exige o conhecimento consolidado?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-sem">Memória Semântica</span>
+          <span class="act-chip act-ep">Memória Episódica</span>
+          <span class="act-chip act-imp">Memória Implícita</span>
+        </div>
+        <div class="step-danger">⛔ Sem base consolidada → vira teatro pedagógico (ativismo sem aprendizagem)</div>
+        <div class="step-refs">
+          <span class="ref-tag">Kirschner, Sweller &amp; Clark, 2006 — Why minimally guided fails</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">13</div>
+        <div class="step-label">Etapa 13 · Aluno Ensina</div>
+        <div class="step-title">EXPLICAÇÃO DO ALUNO (Feynman + metacognição)</div>
+        <div class="load-badges">
+          <span class="load-badge lb-germane">↑↑↑ germana — organização</span>
+          <span class="load-badge lb-explicit">→ memória explícita consolidada</span>
+        </div>
+        <div class="step-methods" id="s4e13-methods">
+          <span class="method-tag">Aluno explica ao grupo</span>
+          <span class="method-tag">Técnica Feynman</span>
+          <span class="method-tag">Diário de aprendizagem</span>
+          <span class="method-tag">Autoexplicação escrita</span>
+          <span class="method-tag add-tag" onclick="addMethod('s4e13-methods',this)">+ método</span>
+        </div>
+        <textarea class="step-note" data-eid="s4e13_note" placeholder="Como o aluno vai demonstrar que sabe ensinar o conceito?" rows="2"></textarea>
+        <div class="step-activates">
+          <span class="act-chip act-meta">Metacognição ativa</span>
+          <span class="act-chip act-sem">Organização semântica</span>
+        </div>
+        <div class="step-refs">
+          <span class="ref-tag">Flavell — metacognição</span>
+          <span class="ref-tag">Chi et al. — self-explanation effect</span>
+        </div>
+      </div>
+    </div>
+    <div class="risk-box">
+      <div class="risk-label">⚡ Risco desta semana</div>
+      <textarea class="risk-text" data-eid="s4_risk" rows="2">Confundir produção bonita com aprendizagem real. O critério é: o aluno consegue explicar SEM o material?</textarea>
+    </div>
+    <div class="checkpoint-row">
+      <div class="checkpoint-icon">✓</div>
+      <textarea class="checkpoint-q" data-eid="s4_check" rows="2">O aluno consegue aplicar em contexto inédito E explicar o raciocínio sem apoio?</textarea>
+    </div>
+  </div>
+
+</div><!-- /weeks-grid -->
+
+
+<!-- ══════════════ CAMADA TRANSVERSAL ════════════════ -->
+<div class="transversal">
+  <div class="transversal-title">Camada Transversal — Opera em Todas as Semanas Simultaneamente</div>
+  <div class="transversal-grid">
+
+    <div class="trans-block tb-atencao">
+      <h4>🎯 Atenção (Dahaene)</h4>
+      <ul class="trans-items">
+        <li><textarea class="trans-item-ed" data-eid="tr_at1" rows="1">Relevância percebida — "para que serve?"</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_at2" rows="1">Clareza e ritmo — nem rápido demais, nem lento</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_at3" rows="1">Surpresa controlada ativa a atenção (sinal de novidade)</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_at4" rows="1">Dahaene: "atenção é o gargalo da aprendizagem"</textarea></li>
+      </ul>
+    </div>
+
+    <div class="trans-block tb-emocao">
+      <h4>❤️ Emoção + Motivação</h4>
+      <ul class="trans-items">
+        <li><textarea class="trans-item-ed" data-eid="tr_em1" rows="1">Interesse ajuda — mas não substitui recuperação</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_em2" rows="1">Vínculo afetivo facilita atenção e retenção</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_em3" rows="1">Engajamento ≠ aprendizagem (erro clássico)</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_em4" rows="1">Dahaene: amígdala modula consolidação na MLP</textarea></li>
+      </ul>
+    </div>
+
+    <div class="trans-block tb-meta">
+      <h4>🧠 Metacognição (Flavell)</h4>
+      <ul class="trans-items">
+        <li><textarea class="trans-item-ed" data-eid="tr_me1" rows="1">Eu sei explicar isso sem ajuda?</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_me2" rows="1">Eu lembraria disso amanhã?</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_me3" rows="1">O que ainda não entendi de fato?</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_me4" rows="1">Willingham: metacognição melhora com prática explícita</textarea></li>
+      </ul>
+    </div>
+
+    <div class="trans-block tb-dahaene">
+      <h4>🔬 Dahaene — 4 Pilares</h4>
+      <ul class="trans-items">
+        <li><textarea class="trans-item-ed" data-eid="tr_dh1" rows="1">1. Atenção — focalizar o que importa</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_dh2" rows="1">2. Engajamento ativo — não passividade</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_dh3" rows="1">3. Feedback de erro — sinal de correção</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_dh4" rows="1">4. Consolidação — sono + revisão espaçada</textarea></li>
+      </ul>
+    </div>
+
+    <div class="trans-block tb-willingham">
+      <h4>📚 Willingham — Regras da Memória</h4>
+      <ul class="trans-items">
+        <li><textarea class="trans-item-ed" data-eid="tr_wi1" rows="1">Memória é o resíduo do pensamento — o que não é pensado não é lembrado</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_wi2" rows="1">Conhecimento factual precede pensamento crítico</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_wi3" rows="1">Automatização libera MT para problemas complexos</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_wi4" rows="1">Prática é necessária — não é castigo, é consolidação</textarea></li>
+      </ul>
+    </div>
+
+    <div class="trans-block tb-vieses">
+      <h4>⚠ Vieses Cognitivos Ativos</h4>
+      <ul class="trans-items">
+        <li><textarea class="trans-item-ed" data-eid="tr_vi1" rows="1">Fluência → "entendi" (Kahneman — sistema 1)</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_vi2" rows="1">Familiaridade → "já sei" — ilusão de competência</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_vi3" rows="1">Confirmação → "sempre fiz assim"</textarea></li>
+        <li><textarea class="trans-item-ed" data-eid="tr_vi4" rows="1">Esforço evitado → resistência ao desconforto cognitivo</textarea></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ MAPA DE MEMÓRIA ════════════════ -->
+<div class="section-block">
+  <div class="section-title">Mapa dos Tipos de Memória Ativados por Semana</div>
+  <div class="memory-flow" style="gap:8px;flex-wrap:wrap">
+    <div class="mem-node mn-s1">
+      <div class="mn-icon">⚡</div>
+      <div class="mn-type">S1–S2</div>
+      <div class="mn-name">Memória de<br>Trabalho</div>
+    </div>
+    <div class="mem-arrow">→</div>
+    <div class="mem-node mn-s2">
+      <div class="mn-icon">🗂</div>
+      <div class="mn-type">S2–S3</div>
+      <div class="mn-name">Memória<br>Semântica</div>
+    </div>
+    <div class="mem-arrow">→</div>
+    <div class="mem-node mn-meta-c">
+      <div class="mn-icon">📖</div>
+      <div class="mn-type">S2–S4</div>
+      <div class="mn-name">Memória<br>Episódica</div>
+    </div>
+    <div class="mem-arrow">→</div>
+    <div class="mem-node mn-s3">
+      <div class="mn-icon">⚙️</div>
+      <div class="mn-type">S3–S4</div>
+      <div class="mn-name">Memória<br>Implícita</div>
+    </div>
+    <div class="mem-arrow">→</div>
+    <div class="mem-node mn-tf">
+      <div class="mn-icon">🚀</div>
+      <div class="mn-type">S4</div>
+      <div class="mn-name">Transferência<br>Consolidada</div>
+    </div>
+  </div>
+  <div style="margin-top:14px;font-size:0.68rem;color:var(--muted);line-height:1.6;font-style:italic;max-width:800px">
+    <strong style="color:var(--text2)">Nota Dehaene:</strong> A consolidação da memória ocorre principalmente durante o sono — o hipocampo transfere traços para o neocórtex. Revisão antes de dormir tem efeito comprovado (Stickgold &amp; Walker, 2013).
+    <strong style="color:var(--text2);margin-left:8px">Nota Willingham:</strong> Automatização de conteúdo factual é pré-requisito para pensamento crítico, não seu oposto.
+  </div>
+</div>
+
+<!-- ══════════════ ONDE PROFESSORES ERRAM ════════════════ -->
+<div class="section-block" style="border-left:3px solid var(--risk)">
+  <div class="section-title" style="color:var(--risk)">Onde Professores Erram — Sem Rodeio</div>
+  <div class="errors-grid">
+    <div class="error-card">
+      <div class="error-num">01</div>
+      <textarea class="error-text" data-eid="err1" rows="3">Focam em explicação → ignoram recuperação. Explicação bem-feita não é aprendizagem. (Willingham: memória é resíduo do pensamento, não da recepção.)</textarea>
+    </div>
+    <div class="error-card">
+      <div class="error-num">02</div>
+      <textarea class="error-text" data-eid="err2" rows="3">Fazem projeto → sem base de conhecimento. Vira ativismo pedagógico. (Kirschner, Sweller &amp; Clark, 2006: instrução mínima falha com iniciantes.)</textarea>
+    </div>
+    <div class="error-card">
+      <div class="error-num">03</div>
+      <textarea class="error-text" data-eid="err3" rows="3">Confundem engajamento com aprendizagem. Aluno participativo ≠ aluno que aprendeu. (Dehaene: engajamento ativo ≠ agitação.)</textarea>
+    </div>
+    <div class="error-card">
+      <div class="error-num">04</div>
+      <textarea class="error-text" data-eid="err4" rows="3">Não usam espaçamento. Repetem conteúdo imediatamente sem gap de esquecimento. (Ebbinghaus: revisão sem espaçamento = carga extrínseca sem retorno.)</textarea>
+    </div>
+    <div class="error-card">
+      <div class="error-num">05</div>
+      <textarea class="error-text" data-eid="err5" rows="3">Não controlam carga cognitiva. Exigem demais da MT antes de criar esquemas. (Sweller: sem gestão da carga, nenhuma instrução funciona.)</textarea>
+    </div>
+    <div class="error-card">
+      <div class="error-num">06</div>
+      <textarea class="error-text" data-eid="err6" rows="3">Ignoram o erro como ferramenta. Corrigem rápido sem deixar o aluno trabalhar o equívoco. (Metcalfe: erro + correção imediata = reconsolidação forte.)</textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ INSIGHT FINAL ════════════════ -->
+<div class="insight-box">
+  <div class="insight-icon">💡</div>
+  <p>
+    Se um professor explica bem, faz atividade e aplica prova —
+    mas não <span class="highlight">espaça</span> e não <span class="highlight">recupera</span> —
+    ele está apenas organizando o esquecimento de forma elegante.<br><br>
+    A pergunta que nunca pode faltar:
+    <em>"<span class="highlight2">O aluno consegue recuperar sem ajuda?</span>"</em>
+  </p>
+</div>
+
+<!-- ══════════════ REFERÊNCIAS ════════════════ -->
+<div class="section-block">
+  <div class="section-title">Base Teórica — Evidências Sólidas</div>
+  <div class="refs-grid">
+    <div class="ref-card"><div class="rc-author">John Sweller</div><div class="rc-concept">Cognitive Load Theory (1988) — Carga Cognitiva</div></div>
+    <div class="ref-card"><div class="rc-author">Stanislas Dehaene</div><div class="rc-concept">How We Learn (2020) — 4 Pilares · Global Workspace</div></div>
+    <div class="ref-card"><div class="rc-author">Daniel T. Willingham</div><div class="rc-concept">Why Don't Students Like School? (2009) — Memória e Cognição</div></div>
+    <div class="ref-card"><div class="rc-author">Daniel Kahneman</div><div class="rc-concept">Thinking, Fast and Slow — Ilusão de Fluência</div></div>
+    <div class="ref-card"><div class="rc-author">Hermann Ebbinghaus</div><div class="rc-concept">Curva de Esquecimento (1885) — Espacamento</div></div>
+    <div class="ref-card"><div class="rc-author">Henry Roediger</div><div class="rc-concept">Testing Effect · Science 2006 — Recuperação ativa</div></div>
+    <div class="ref-card"><div class="rc-author">Robert Bjork</div><div class="rc-concept">Desirable Difficulties · Interleaving — UCLA</div></div>
+    <div class="ref-card"><div class="rc-author">John H. Flavell</div><div class="rc-concept">Metacognição (1979) — Monitoramento cognitivo</div></div>
+    <div class="ref-card"><div class="rc-author">Paas &amp; Van Merriënboer</div><div class="rc-concept">Variable Practice · Germane Load (1994)</div></div>
+    <div class="ref-card"><div class="rc-author">Barak Rosenshine</div><div class="rc-concept">Principles of Instruction (2012) — AER</div></div>
+    <div class="ref-card"><div class="rc-author">John Hattie</div><div class="rc-concept">Visible Learning (2009) — Feedback &amp; efeito do ensino</div></div>
+    <div class="ref-card"><div class="rc-author">Kirschner, Sweller &amp; Clark</div><div class="rc-concept">Why Minimally Guided Fails — Educational Psychologist, 2006</div></div>
+    <div class="ref-card"><div class="rc-author">Stickgold &amp; Walker</div><div class="rc-concept">Sleep-dependent memory consolidation (2013)</div></div>
+    <div class="ref-card"><div class="rc-author">Dedre Gentner</div><div class="rc-concept">Analogia e transferência de estrutura</div></div>
+    <div class="ref-card"><div class="rc-author">John R. Anderson</div><div class="rc-concept">ACT-R — Automatização e memória procedural</div></div>
+    <div class="ref-card"><div class="rc-author">Chi et al.</div><div class="rc-concept">Self-explanation effect — Cognitive Science, 1989</div></div>
+  </div>
+  <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <div style="font-size:0.62rem;color:var(--muted2);font-style:italic;font-family:'Lora',serif">
+      Modelo projetado por <strong style="color:var(--text2);font-style:normal">Raffael Lima</strong> · Diretor Escolar · EE Prof. Luiz Simioni Sobrinho · PEI 2026
+    </div>
+    <div style="font-size:0.58rem;color:var(--muted2);font-family:'DM Mono',monospace">
+      Aprendizagem Instrucional Estruturada · v2.0
+    </div>
+  </div>
+</div>
+
+</div><!-- /wrapper -->
+
+<div class="edit-hint" id="editHint">✏️ Editado — salve para preservar</div>
+
+<script>
+// ─── PERSIST ────────────────────────────────────────────────────────
+function getData(){
+  const d={};
+  document.querySelectorAll('[data-eid]').forEach(el=>{
+    if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') d[el.dataset.eid]=el.value;
+    else d[el.dataset.eid]=el.innerText.trim();
+  });
+  document.querySelectorAll('[id$="-methods"]').forEach(c=>{
+    const custom=[];
+    c.querySelectorAll('.method-tag.custom').forEach(t=>custom.push(t.textContent.trim()));
+    if(custom.length) d['custom_'+c.id]=JSON.stringify(custom);
+  });
+  return d;
+}
+function persist(){
+  try{localStorage.setItem('aia_roadmap_v2',JSON.stringify(getData()));}catch(e){}
+  showHint();
+}
+function saveAll(btn){persist();btn.textContent='✅ Salvo!';setTimeout(()=>btn.innerHTML='💾 Salvar',2200)}
+let _ht;
+function showHint(){
+  const h=document.getElementById('editHint');
+  h.classList.add('show');clearTimeout(_ht);
+  _ht=setTimeout(()=>h.classList.remove('show'),2400);
+}
+
+// ─── RESTORE ─────────────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  try{
+    const s=JSON.parse(localStorage.getItem('aia_roadmap_v2')||'{}');
+    document.querySelectorAll('[data-eid]').forEach(el=>{
+      const v=s[el.dataset.eid];
+      if(v==null) return;
+      if(el.tagName==='INPUT'||el.tagName==='TEXTAREA'){el.value=v;}
+      else if(v) el.innerText=v;
+    });
+    document.querySelectorAll('[id$="-methods"]').forEach(c=>{
+      const k='custom_'+c.id;
+      if(s[k]){
+        const tags=JSON.parse(s[k]);
+        const add=c.querySelector('.add-tag');
+        tags.forEach(t=>{ const sp=makeTag(t,c); c.insertBefore(sp,add);});
+      }
+    });
+    // auto-resize all textareas
+    document.querySelectorAll('textarea').forEach(ta=>{
+      ta.style.height='auto';ta.style.height=ta.scrollHeight+'px';
+    });
+  }catch(e){}
+});
+
+// ─── EVENTS ──────────────────────────────────────────────────────────
+document.addEventListener('input',e=>{
+  if(e.target.hasAttribute('data-eid')){persist();}
+  if(e.target.tagName==='TEXTAREA'){e.target.style.height='auto';e.target.style.height=e.target.scrollHeight+'px';}
+});
+document.addEventListener('change',e=>{
+  if(e.target.hasAttribute('data-eid')) persist();
+});
+
+// ─── ADD METHOD TAG ───────────────────────────────────────────────────
+function makeTag(text,container){
+  const sp=document.createElement('span');
+  sp.className='method-tag custom';
+  sp.contentEditable='true';
+  sp.textContent=text;
+  sp.addEventListener('blur',persist);
+  sp.addEventListener('keydown',e=>{
+    if(e.key==='Enter'){e.preventDefault();sp.blur();}
+    if(e.key==='Backspace'&&sp.textContent.trim()===''){sp.remove();persist();}
+  });
+  return sp;
+}
+function addMethod(cid,btn){
+  const c=document.getElementById(cid);
+  const sp=makeTag('novo método',c);
+  c.insertBefore(sp,btn);
+  sp.focus();
+  const r=document.createRange();
+  r.selectNodeContents(sp);
+  window.getSelection().removeAllRanges();
+  window.getSelection().addRange(r);
+  persist();
+}
+</script>
+</body>
+</html>
